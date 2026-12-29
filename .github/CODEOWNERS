@@ -1,0 +1,8 @@
+# Protected guardrails and build configuration
+/.github/ @xiaguowei-simon
+/.claude/ @xiaguowei-simon
+/scripts/check.sh @xiaguowei-simon
+/tests/acceptance/ @xiaguowei-simon
+/REVIEW.md @xiaguowei-simon
+/package.json @xiaguowei-simon
+/tsconfig.json @xiaguowei-simon
