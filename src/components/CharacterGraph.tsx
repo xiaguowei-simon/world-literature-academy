@@ -40,8 +40,8 @@ export const CharacterGraph: React.FC<CharacterGraphProps> = ({
   const lockedRelationsCount = relations.length - unlockedRelations.length;
 
   const layout = useMemo(() => {
-    const width = 620;
-    const height = 390;
+    const width = 700;
+    const height = 430;
     const cx = width / 2;
     const cy = height / 2;
     const positions: Record<string, { x: number; y: number }> = {};
@@ -49,7 +49,6 @@ export const CharacterGraph: React.FC<CharacterGraphProps> = ({
     if (visibleChars.length === 1) {
       positions[visibleChars[0].character.id] = { x: cx, y: cy };
     } else if (visibleChars.length > 1) {
-      // Put primary protagonist slightly off-center or place evenly around an oval ring
       const coreIndex = visibleChars.findIndex((c) => c.character.importance === '核心');
       const ordered = [...visibleChars];
       if (coreIndex > 0) {
@@ -63,16 +62,16 @@ export const CharacterGraph: React.FC<CharacterGraphProps> = ({
         ring.forEach((item, idx) => {
           const angle = -Math.PI / 2 + (idx * 2 * Math.PI) / ring.length;
           positions[item.character.id] = {
-            x: cx + Math.cos(angle) * 215,
-            y: cy + Math.sin(angle) * 135,
+            x: cx + Math.cos(angle) * 245,
+            y: cy + Math.sin(angle) * 155,
           };
         });
       } else {
         ordered.forEach((item, idx) => {
           const angle = -Math.PI / 2 + (idx * 2 * Math.PI) / ordered.length;
           positions[item.character.id] = {
-            x: cx + Math.cos(angle) * 165,
-            y: cy + Math.sin(angle) * 105,
+            x: cx + Math.cos(angle) * 190,
+            y: cy + Math.sin(angle) * 125,
           };
         });
       }
@@ -181,9 +180,9 @@ export const CharacterGraph: React.FC<CharacterGraphProps> = ({
                   strokeDasharray={rv.isRevealedTwist ? '6 3' : undefined}
                 />
                 <rect
-                  x={mx - 42}
+                  x={mx - 54}
                   y={my - 11}
-                  width={84}
+                  width={108}
                   height={22}
                   rx={11}
                   fill="var(--bg-elevated)"
@@ -198,7 +197,7 @@ export const CharacterGraph: React.FC<CharacterGraphProps> = ({
                   fontWeight="600"
                   fill="var(--ink)"
                 >
-                  {rv.label.length > 7 ? rv.label.slice(0, 6) + '…' : rv.label}
+                  {rv.label.length > 9 ? rv.label.slice(0, 8) + '…' : rv.label}
                 </text>
               </g>
             );
@@ -210,7 +209,12 @@ export const CharacterGraph: React.FC<CharacterGraphProps> = ({
             if (!pos) return null;
             const isCore = cv.character.importance === '核心';
             const isSelected = selectedNodeId === cv.character.id;
-            const r = isCore ? 34 : 27;
+            const shortName =
+              cv.character.name.length > 7
+                ? cv.character.name.slice(0, 6) + '…'
+                : cv.character.name;
+            const boxW = Math.max(isCore ? 104 : 92, shortName.length * 14 + 26);
+            const boxH = isCore ? 40 : 34;
 
             return (
               <g
@@ -223,22 +227,24 @@ export const CharacterGraph: React.FC<CharacterGraphProps> = ({
                   onSelectCharacter?.(cv.character.id);
                 }}
               >
-                <circle
-                  r={r + (isSelected ? 4 : 0)}
+                <rect
+                  x={-boxW / 2}
+                  y={-boxH / 2}
+                  width={boxW}
+                  height={boxH}
+                  rx={boxH / 2}
                   fill={isCore ? 'var(--accent)' : 'var(--bg-elevated)'}
                   stroke={isSelected ? 'var(--gold)' : 'var(--accent)'}
                   strokeWidth={isSelected ? 3 : 2}
                 />
                 <text
                   textAnchor="middle"
-                  y={4}
-                  fontSize={isCore ? '12.5' : '11.5'}
+                  y={4.5}
+                  fontSize={isCore ? '13' : '12'}
                   fontWeight="700"
                   fill={isCore ? '#FAF7F2' : 'var(--ink)'}
                 >
-                  {cv.character.name.length > 5
-                    ? cv.character.name.slice(0, 4) + '…'
-                    : cv.character.name}
+                  {shortName}
                 </text>
               </g>
             );

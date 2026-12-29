@@ -558,12 +558,7 @@ textarea {
 
 /* Progress Control Bar */
 .progress-bar-panel {
-  position: sticky;
-  top: calc(var(--header-height) + var(--safe-top));
-  z-index: 30;
-  background: color-mix(in srgb, var(--bg-elevated) 96%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 14px 16px;
